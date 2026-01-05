@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>彰武县产业发展数字驾驶舱 | 调研数据可视化</title>
+    <!-- 1. 样式框架 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 2. 图表库 Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        /* 模拟截图中的字体和细节 */
+        body { font-family: 'Inter', 'Microsoft YaHei', sans-serif; }
+        .active-nav { background-color: #e0f2fe; color: #0284c7; border-right: 3px solid #0284c7; }
+        /* 隐藏滚动条但保留功能 */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-700 h-screen flex overflow-hidden">
+
+    <!-- 左侧侧边栏 (Sidebar) -->
+    <aside class="w-64 bg-white shadow-lg flex-shrink-0 hidden md:flex flex-col z-20">
+        <div class="h-16 flex items-center justify-center border-b">
+            <h1 class="text-xl font-bold text-blue-600 flex items-center">
+                <span class="text-2xl mr-2">📊</span> 绿洲·智库
+            </h1>
+        </div>
+        
+        <div class="flex-1 py-4 overflow-y-auto">
+            <nav class="space-y-1">
+                <a href="#" class="active-nav flex items-center px-6 py-3 text-sm font-medium">
+                    <span class="mr-3">🏠</span> 概览 (Dashboard)
+                </a>
+                <p class="px-6 mt-6 mb-2 text-xs font-semibold text-gray-400 uppercase tracking-wider">核心产业数据</p>
+                <a href="#" class="flex items-center px-6 py-3 text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+                    <span class="mr-3">🌾</span> 农业：水稻与枸杞
+                </a>
+                <a href="#" class="flex items-center px-6 py-3 text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+                    <span class="mr-3">🏗️</span> 工业：硅砂应用
+                </a>
+                <a href="#" class="flex items-center px-6 py-3 text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+                    <span class="mr-3">🏕️</span> 文旅：研学人流
+                </a>
+                
+                <p class="px-6 mt-6 mb-2 text-xs font-semibold text-gray-400 uppercase tracking-wider">系统功能</p>
+                <a href="index.html" class="flex items-center px-6 py-3 text-sm font-medium text-gray-600 hover:bg-red-50 hover:text-red-600 transition">
+                    <span class="mr-3">⬅️</span> 返回门户首页
+                </a>
+            </nav>
+        </div>
+        
+        <div class="p-4 border-t">
+            <div class="flex items-center">
+                <div class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white text-xs">
+                    数
+                </div>
+                <div class="ml-3">
+                    <p class="text-sm font-medium text-gray-900">数据管理员</p>
+                    <p class="text-xs text-gray-500">社会实践项目组</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- 右侧主内容区 -->
+    <main class="flex-1 flex flex-col h-screen overflow-hidden relative">
+        <!-- 顶部导航栏 -->
+        <header class="h-16 bg-white shadow-sm flex items-center justify-between px-6 z-10">
+            <div class="flex items-center text-gray-500 text-sm">
+                <span>当前位置：</span>
+                <span class="mx-2">/</span>
+                <span class="font-medium text-gray-800">彰武县特色产业数据监测中心</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="text-gray-400 hover:text-gray-600">🔔 <span class="text-xs bg-red-500 text-white px-1 rounded-full">3</span></button>
+                <button class="text-gray-400 hover:text-gray-600">⚙️</button>
+            </div>
+        </header>
+
+        <!-- 内容滚动区 -->
+        <div class="flex-1 overflow-y-auto p-6 md:p-8">
+            
+            <!-- 1. 顶部数据卡片 (Stats Cards) - 复刻截图顶部 -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <!-- 卡片 1 -->
+                <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-medium text-gray-500 uppercase">累计治沙面积</p>
+                            <h3 class="text-2xl font-bold text-gray-800 mt-1">208<span class="text-sm font-normal ml-1">万亩</span></h3>
+                        </div>
+                        <div class="p-2 bg-green-50 rounded-lg text-green-600">🌲</div>
+                    </div>
+                    <p class="text-xs text-green-600 mt-4 flex items-center">
+                        <span>↑ 12%</span>
+                        <span class="text-gray-400 ml-2">较十年前</span>
+                    </p>
+                </div>
+
+                <!-- 卡片 2 -->
+                <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-medium text-gray-500 uppercase">硅砂年产值</p>
+                            <h3 class="text-2xl font-bold text-gray-800 mt-1">5.8<span class="text-sm font-normal ml-1">亿元</span></h3>
+                        </div>
+                        <div class="p-2 bg-blue-50 rounded-lg text-blue-600">💎</div>
+                    </div>
+                    <p class="text-xs text-blue-600 mt-4 flex items-center">
+                        <span>↑ 8.5%</span>
+                        <span class="text-gray-400 ml-2">同比去年</span>
+                    </p>
+                </div>
+
+                <!-- 卡片 3 -->
+                <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-medium text-gray-500 uppercase">研学游客接待</p>
+                            <h3 class="text-2xl font-bold text-gray-800 mt-1">12,500<span class="text-sm font-normal ml-1">人次</span></h3>
+                        </div>
+                        <div class="p-2 bg-purple-50 rounded-lg text-purple-600">🚌</div>
+                    </div>
+                    <p class="text-xs text-red-500 mt-4 flex items-center">
+                        <span>↓ 2%</span>
+                        <span class="text-gray-400 ml-2">本月受天气影响</span>
+                    </p>
+                </div>
+
+                <!-- 卡片 4 -->
+                <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-medium text-gray-500 uppercase">调研数据样本</p>
+                            <h3 class="text-2xl font-bold text-gray-800 mt-1">3,482<span class="text-sm font-normal ml-1">份</span></h3>
+                        </div>
+                        <div class="p-2 bg-yellow-50 rounded-lg text-yellow-600">📄</div>
+                    </div>
+                    <p class="text-xs text-gray-400 mt-4">
+                        更新于 2小时前
+                    </p>
+                </div>
+            </div>
+
+            <!-- 2. 图表区域 (Charts) - 复刻截图中间部分 -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                
+                <!-- 左侧大图：曲线图 -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 lg:col-span-2">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="font-bold text-gray-800">彰武水稻 vs 盘锦水稻 产量对比</h3>
+                        <button class="text-xs text-blue-600 border border-blue-600 px-3 py-1 rounded hover:bg-blue-50">查看报告</button>
+                    </div>
+                    <!-- Chart.js 容器 -->
+                    <div class="h-64">
+                        <canvas id="lineChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- 右侧小图：饼图 -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                    <h3 class="font-bold text-gray-800 mb-6">土壤成分分析</h3>
+                    <!-- Chart.js 容器 -->
+                    <div class="h-48 flex justify-center">
+                        <canvas id="doughnutChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-center">
+                        <p class="text-xs text-gray-500">数据来源：实地土壤取样检测</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. 底部列表 (Tables) -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center">
+                    <h3 class="font-bold text-gray-800">近期资政建议提交记录</h3>
+                    <span class="text-xs text-green-600 bg-green-50 px-2 py-1 rounded">状态：处理中</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left text-gray-500">
+                        <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3">建议主题</th>
+                                <th class="px-6 py-3">提交部门</th>
+                                <th class="px-6 py-3">日期</th>
+                                <th class="px-6 py-3">状态</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="bg-white border-b hover:bg-gray-50 transition">
+                                <td class="px-6 py-4 font-medium text-gray-900">关于“彰武良品”品牌化包装的建议</td>
+                                <td class="px-6 py-4">县文旅局</td>
+                                <td class="px-6 py-4">2024-07-15</td>
+                                <td class="px-6 py-4"><span class="text-green-600">● 已采纳</span></td>
+                            </tr>
+                            <tr class="bg-white border-b hover:bg-gray-50 transition">
+                                <td class="px-6 py-4 font-medium text-gray-900">绿洲研学路线交通优化的方案</td>
+                                <td class="px-6 py-4">县交通局</td>
+                                <td class="px-6 py-4">2024-07-12</td>
+                                <td class="px-6 py-4"><span class="text-yellow-600">● 审核中</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 底部 Footer -->
+            <div class="mt-8 text-center text-xs text-gray-400">
+                &copy; 2024 绿洲·彰武项目组 | 基于实地调研数据构建
+            </div>
+
+        </div>
+    </main>
+
+    <!-- 脚本：初始化图表 -->
+    <script>
+        // 1. 曲线图配置 (复刻截图中的蓝色曲线)
+        const ctxLine = document.getElementById('lineChart').getContext('2d');
+        new Chart(ctxLine, {
+            type: 'line',
+            data: {
+                labels: ['2019', '2020', '2021', '2022', '2023', '2024'],
+                datasets: [{
+                    label: '彰武水稻亩产 (kg)',
+                    data: [520, 550, 580, 610, 630, 650], // 替换为你的调研数据
+                    borderColor: '#3b82f6', // 蓝色
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    borderWidth: 3,
+                    tension: 0.4, // 曲线平滑度
+                    fill: true
+                }, {
+                    label: '参考对比组',
+                    data: [480, 490, 510, 520, 540, 560],
+                    borderColor: '#cbd5e1', // 灰色
+                    borderWidth: 2,
+                    borderDash: [5, 5], // 虚线
+                    tension: 0.4,
+                    fill: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'top' } },
+                scales: { y: { beginAtZero: false } }
+            }
+        });
+
+        // 2. 甜甜圈图配置 (复刻截图中的圆环)
+        const ctxDoughnut = document.getElementById('doughnutChart').getContext('2d');
+        new Chart(ctxDoughnut, {
+            type: 'doughnut',
+            data: {
+                labels: ['有机质', '硅', '其他矿物'],
+                datasets: [{
+                    data: [45, 30, 25], // 替换为你的调研数据
+                    backgroundColor: [
+                        '#3b82f6', // 蓝
+                        '#10b981', // 绿
+                        '#f59e0b'  // 黄
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                cutout: '70%', // 甜甜圈的厚度
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+    </script>
+</body>
+</html>
